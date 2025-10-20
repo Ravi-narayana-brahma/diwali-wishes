@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realistic Diwali Fireworks</title>
+<style>
+body {
+  margin:0;
+  overflow:hidden;
+  background:black;
+  font-family: Arial, sans-serif;
+}
+
+/* Letters */
+.text-container {
+  position:absolute;
+  top:35%;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+  font-size:120px;
+  font-weight:900;
+  color:#ffcc00;
+  z-index:10;
+}
+.letter {
+  position:relative;
+  opacity:0;
+  transform: translateY(-150px);
+  animation: flyIn 0.6s forwards;
+}
+.letter:nth-child(1){animation-delay:0s;}
+.letter:nth-child(2){animation-delay:0.3s;}
+.letter:nth-child(3){animation-delay:0.6s;}
+.letter:nth-child(4){animation-delay:0.9s;}
+.letter:nth-child(5){animation-delay:1.2s;}
+.letter:nth-child(6){animation-delay:1.5s;}
+.letter:nth-child(7){animation-delay:1.8s;}
+.letter:nth-child(8){animation-delay:2.1s;}
+.letter:nth-child(9){animation-delay:2.4s;}
+.letter:nth-child(10){animation-delay:2.7s;}
+.letter:nth-child(11){animation-delay:3s;}
+.letter:nth-child(12){animation-delay:3.3s;}
+.letter::after{
+  content: attr(data-char);
+  position:absolute;
+  top:0; left:0;
+  color:rgba(255,204,0,0.3);
+  z-index:-1;
+  filter: blur(3px);
+}
+@keyframes flyIn {
+  0% { transform: translateY(-150px); opacity:0; }
+  60% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(0); opacity:1; }
+}
+
+/* Balloons */
+.balloon {
+  position:absolute;
+  bottom:-80px;
+  width:40px;
+  height:60px;
+  border-radius:50%;
+  background: radial-gradient(circle at 20% 20%, #fff, #ff3366);
+  animation: floatUp linear infinite;
+  z-index:5;
+}
+.balloon::before {
+  content:"";
+  position:absolute;
+  bottom:-40px;
+  left:50%;
+  width:2px;
+  height:40px;
+  background:#fff;
+  transform:translateX(-50%);
+}
+@keyframes floatUp {
+  0%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-50vh) rotate(10deg);}
+  100%{transform:translateY(-100vh) rotate(-10deg);}
+}
+
+/* Kids */
+.kid{
+  position:absolute;
+  bottom:0;
+  width:20px;
+  height:50px;
+  background:black;
+  border-radius:5px;
+  animation: run 2s linear infinite alternate;
+  z-index:5;
+}
+.kid:nth-child(1){left:50px;}
+.kid:nth-child(2){left:150px;}
+.kid:nth-child(3){left:250px;}
+@keyframes run {
+  0%{transform:translateX(0);}
+  100%{transform:translateX(50px);}
+}
+
+/* Canvas */
+canvas {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+/* Main top wire */
+.wire-top {
+  position:absolute;
+  top:40px;
+  left:0;
+  width:100%;
+  height:20px;
+  z-index:5;
+}
+.wire-top svg{
+  width:100%;
+  height:100%;
+}
+.wire-top path{
+  stroke:white;
+  stroke-width:2;
+  fill:none;
+}
+
+/* Bulbs */
+.bulb {
+  position:absolute;
+  width:12px;
+  height:20px;
+  border-radius:50%;
+  z-index:10;
+  animation: blink 1.5s infinite;
+}
+.bulb.red{background:red; box-shadow:0 0 10px rgba(255,0,0,0.8);}
+.bulb.yellow{background:yellow; box-shadow:0 0 10px rgba(255,255,0,0.8);}
+.bulb.green{background:green; box-shadow:0 0 10px rgba(0,255,0,0.8);}
+.bulb.blue{background:blue; box-shadow:0 0 10px rgba(0,0,255,0.8);}
+.bulb.orange{background:orange; box-shadow:0 0 10px rgba(255,165,0,0.8);}
+
+/* Blinking animation */
+@keyframes blink {
+  0%,100%{opacity:0.2;}
+  50%{opacity:1;}
+}
+
+/* Connecting wire using pseudo-element */
+.bulb::before {
+  content:"";
+  position:absolute;
+  top:-20px; /* length of small wire */
+  left:50%;
+  width:5px;
+  height:20px;
+  background:white;
+  transform:translateX(-50%) rotate(0deg);
+  border-radius:2px;
+}
+@media (max-width: 600px) {
+  .text-container {
+    top: 50%;
+    left: 52%;
+    gap: 6px;
+    font-size: 35px;
+}
+.wire-top {
+    top: 25px;
+    height: 15px;
+  }
+
+  .bulb {
+    width: 8px;
+    height: 14px;
+  }
+
+  .bulb::before {
+    top: -14px;
+    height: 14px;
+    width: 1.5px;
+  }
+
+  /* Move bulbs closer to wire */
+  [class*="bulb"] {
+    top: 50px !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wire-top">
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none">
+    <path d="M0 5 Q10 0 20 5 Q30 10 40 5 Q50 0 60 5 Q70 10 80 5 Q90 0 100 5"></path>
+  </svg>
+</div>
+
+
+<div class="bulb red" style="top:70px; left:2%;"></div>
+<div class="bulb yellow" style="top:72px; left:8%;"></div>
+<div class="bulb green" style="top:71px; left:14%;"></div>
+<div class="bulb blue" style="top:70px; left:20%;"></div>
+<div class="bulb orange" style="top:73px; left:26%;"></div>
+<div class="bulb red" style="top:72px; left:32%;"></div>
+<div class="bulb yellow" style="top:70px; left:38%;"></div>
+<div class="bulb green" style="top:71px; left:44%;"></div>
+<div class="bulb blue" style="top:70px; left:50%;"></div>
+<div class="bulb orange" style="top:72px; left:56%;"></div>
+<div class="bulb red" style="top:73px; left:62%;"></div>
+<div class="bulb yellow" style="top:71px; left:68%;"></div>
+<div class="bulb green" style="top:70px; left:74%;"></div>
+<div class="bulb blue" style="top:72px; left:80%;"></div>
+<div class="bulb orange" style="top:71px; left:86%;"></div>
+<div class="bulb red" style="top:70px; left:92%;"></div>
+<div class="bulb green" style="top:70px; left:97%;"></div>
+<!-- Letters -->
+<div class="text-container">
+  <div class="letter" data-char="H">H</div>
+  <div class="letter" data-char="A">A</div>
+  <div class="letter" data-char="P">P</div>
+  <div class="letter" data-char="P">P</div>
+  <div class="letter" data-char="Y">Y</div>
+  <div style="width:20px"></div>
+  <div class="letter" data-char="D">D</div>
+  <div class="letter" data-char="I">I</div>
+  <div class="letter" data-char="W">W</div>
+  <div class="letter" data-char="A">A</div>
+  <div class="letter" data-char="L">L</div>
+  <div class="letter" data-char="I">I</div>
+</div>
+
+<!-- Balloons -->
+<div class="balloon" style="left:100px;animation-duration:10s;"></div>
+<div class="balloon" style="left:200px;animation-duration:12s;"></div>
+<div class="balloon" style="left:300px;animation-duration:11s;"></div>
+<div class="balloon" style="left:400px;animation-duration:13s;"></div>
+<div class="balloon" style="left:500px;animation-duration:9s;"></div>
+<div class="balloon" style="right:100px;animation-duration:10s;"></div>
+<div class="balloon" style="right:200px;animation-duration:12s;"></div>
+<div class="balloon" style="right:300px;animation-duration:11s;"></div>
+<div class="balloon" style="right:400px;animation-duration:13s;"></div>
+<div class="balloon" style="right:500px;animation-duration:9s;"></div>
+<!-- Kids -->
+<div class="kid"></div>
+<div class="kid"></div>
+<div class="kid"></div>
+
+<!-- Canvas -->
+<canvas id="fireworks"></canvas>
+
+<script>
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// Particle class
+class Particle {
+  constructor(x, y, dx, dy, color, life, size) {
+    this.x = x; this.y = y; this.dx = dx; this.dy = dy;
+    this.color = color; this.life = life; this.size = size;
+    this.alpha = 1;
+  }
+  update() {
+    this.x += this.dx;
+    this.y += this.dy;
+    this.dy += 0.05; // gravity
+    this.life--;
+    this.alpha = this.life/60;
+  }
+  draw() {
+    ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+let particles = [];
+let rockets = [];
+
+// Create rocket
+function launchRocket() {
+  const x = Math.random() * canvas.width;
+  const targetY = Math.random() * canvas.height * 0.5;
+  rockets.push({x:x, y:canvas.height, targetY:targetY, exploded:false});
+}
+
+// Explosion
+function explode(x,y) {
+  const colors = ['255,0,0','0,255,0','0,0,255','255,255,0','255,100,255','0,255,255'];
+  for(let i=0;i<100;i++){
+    let angle = Math.random()*Math.PI*2;
+    let speed = Math.random()*5;
+    let color = colors[Math.floor(Math.random()*colors.length)];
+    particles.push(new Particle(x,y,Math.cos(angle)*speed,Math.sin(angle)*speed,color,60,2));
+  }
+}
+
+// Sparklers
+function createSparklers() {
+  const positions = [80,180,280,380,480,580,680,780,880,980,1080,1180];
+  positions.forEach(px=>{
+    for(let i=0;i<2;i++){
+      let dx = (Math.random()-0.5)*1;
+      let dy = -Math.random()*2-1;
+      particles.push(new Particle(px, canvas.height-50, dx, dy, '255,255,0',30,1));
+    }
+  });
+}
+
+// Fountains / Anars
+function createFountains() {
+  const positions = [100,200,300,400,500,600,700,800,900,1000,1100,1200];
+  positions.forEach(px=>{
+    for(let i=0;i<2;i++){
+      let dx = (Math.random()-0.5)*1;
+      let dy = -Math.random()*3-1;
+      let color = '255,200,0';
+      particles.push(new Particle(px, canvas.height-10, dx, dy, color,40,1.5));
+    }
+  });
+}
+
+// Animation loop
+function animate() {
+  requestAnimationFrame(animate);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // Update rockets
+  rockets.forEach((r,i)=>{
+    if(!r.exploded){
+      r.y -= 5;
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 2,0,Math.PI*2);
+      ctx.fill();
+      if(r.y <= r.targetY){
+        explode(r.x, r.y);
+        r.exploded=true;
+      }
+    }
+  });
+
+  // Particles
+  particles.forEach((p,i)=>{
+    p.update();
+    p.draw();
+    if(p.life<=0) particles.splice(i,1);
+  });
+
+  // Sparklers
+  createSparklers();
+  // Fountains
+  createFountains();
+}
+
+// Launch rockets continuously
+setInterval(launchRocket, 800);
+animate();
+
+// Resize canvas
+window.addEventListener('resize',()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+</script>
+</body>
+</html>
